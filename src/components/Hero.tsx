@@ -1,25 +1,32 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { useSite } from '../lib/site'
 
-const WHITE_LINE = 'M -60 875 C 135 840 228 763 302 631 C 376 500 404 344 465 338 C 521 332 570 468 637 518 C 724 583 801 551 904 539 C 1036 524 1127 572 1236 589 C 1391 613 1514 576 1665 520'
-const YELLOW_TOP = 'M -50 570 C 54 510 40 400 97 260 C 150 129 268 201 355 -45'
-const YELLOW_BOTTOM = 'M 1650 764 C 1517 770 1457 837 1499 926'
+const LINES = [
+  {
+    d: 'M -70 405 C 150 390 150 140 375 168 C 580 194 594 520 812 510 C 1032 500 1105 160 1320 176 C 1460 187 1540 318 1670 292',
+    className: 'hero-curve--yellow',
+  },
+  {
+    d: 'M -70 652 C 130 620 190 240 408 263 C 640 286 604 672 840 650 C 1072 628 1088 303 1302 313 C 1448 320 1515 485 1670 470',
+    className: 'hero-curve--white hero-curve--delayed',
+  },
+  {
+    d: 'M -70 785 C 145 704 266 815 430 724 C 610 624 667 398 898 430 C 1128 462 1164 750 1382 717 C 1515 696 1570 602 1670 620',
+    className: 'hero-curve--yellow hero-curve--slow',
+  },
+]
 
-function Curves({ white = false }: { white?: boolean }) {
-  const paths = white ? [WHITE_LINE] : [YELLOW_TOP, YELLOW_BOTTOM]
+function Curves() {
   return (
-    <svg
-      aria-hidden="true"
-      className={`hero-curves ${white ? 'hero-curves--front' : 'hero-curves--back'}`}
-      viewBox="0 0 1600 900"
-      preserveAspectRatio="none"
-      fill="none"
-    >
-      {paths.map((path, index) => (
-        <g key={`${white ? 'white' : 'yellow'}-${index}`} className={`hero-curve hero-curve--${white ? 'white' : 'yellow'}`}>
-          <path d={path} pathLength="1" className="hero-curve-base" />
-          <path d={path} pathLength="1" className={`hero-curve-flow ${index ? 'hero-curve-flow--delayed' : ''}`} />
-        </g>
+    <svg aria-hidden="true" className="hero-curves hero-curves--back" viewBox="0 0 1600 900" preserveAspectRatio="none" fill="none">
+      {LINES.map((line, index) => (
+        <path
+          key={index}
+          d={line.d}
+          pathLength="1"
+          className={`hero-curve-base ${line.className}`}
+          style={index ? { animationDelay: `${index * 1.25}s` } : undefined}
+        />
       ))}
     </svg>
   )
@@ -36,7 +43,7 @@ export default function Hero() {
       <div className="absolute left-1/2 top-[42%] z-10 w-[min(88vw,700px)] -translate-x-1/2 -translate-y-1/2">
         <motion.img
           src="/portfolio-wordmark.png"
-          alt="Portfolio"
+          alt="Art Folio"
           fetchPriority="high"
           decoding="async"
           draggable={false}
@@ -46,8 +53,6 @@ export default function Hero() {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
         />
       </div>
-
-      <Curves white />
 
       <motion.div
         className="hero-signature absolute inset-x-4 top-[75%] z-20 text-center sm:top-[76%]"
