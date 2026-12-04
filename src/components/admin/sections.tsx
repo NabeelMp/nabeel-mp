@@ -57,8 +57,8 @@ export function HeroEditor() {
           <Field label="Name (bottom-left)">
             <TextInput value={h.name} onChange={(v) => set({ name: v })} />
           </Field>
-          <Field label="Subtitle (bottom-left)">
-            <TextInput value={h.sub} onChange={(v) => set({ sub: v })} />
+          <Field label="Hero tagline" hint="Fixed brand line shown below the portfolio wordmark.">
+            <div className="input text-white/70">{h.sub}</div>
           </Field>
           <Field label="Scroll label">
             <TextInput value={h.scrollLabel} onChange={(v) => set({ scrollLabel: v })} />

@@ -26,12 +26,12 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
 .hero-curves--back { z-index: 0; }
 .hero-curve { color: #f4e11b; }
 .hero-curve--white { color: #fff; }
-.hero-curve-base { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px currentColor); animation: hero-line-draw 5.8s cubic-bezier(.4,0,.2,1) infinite; }
-.hero-curve-base.hero-curve--yellow { stroke-width: 7px; }
-.hero-curve-base.hero-curve--white { stroke-width: 5px; }
+.hero-curve-base { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; animation: hero-line-draw 8s linear infinite; }
+.hero-curve-base.hero-curve--yellow { stroke-width: 9px; }
+.hero-curve-base.hero-curve--white { stroke-width: 7px; animation-delay: 4s; }
 .hero-wordmark { max-height: 62svh; }
 .hero-name { font-family: 'Bricolage Grotesque', sans-serif; }
-@keyframes hero-line-draw { 0%, 100% { stroke-dashoffset: 1; opacity: .82; } 72%, 88% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes hero-line-draw { 0%, 50%, 100% { stroke-dashoffset: 1; opacity: 0; } 6% { opacity: 1; } 46%, 48% { stroke-dashoffset: 0; opacity: 1; } }
 
 .about-poster { min-height: 100svh; padding-block: 92px 40px; background: #0035ad; }
 .about-poster-layout {
@@ -72,7 +72,7 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
 .project-stack-item {
   position: sticky;
   top: 88px;
-  height: calc(100svh - 112px);
+  height: min(72svh, 620px);
   min-height: 360px;
   margin-bottom: 22px;
 }
@@ -88,8 +88,8 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
   box-shadow: 0 24px 70px rgb(0 20 72 / 28%);
 }
 .project-stack-wordmark {
-  width: min(86%, 1080px);
-  height: 80%;
+  width: min(88%, 1080px);
+  height: 82%;
   object-fit: contain;
   transition: transform .55s cubic-bezier(.2,.8,.2,1);
 }
@@ -97,9 +97,9 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
 .project-stack-panel:focus-visible .project-stack-wordmark { transform: scale(1.025) rotate(-.6deg); }
 .project-stack-fallback { color: #0035ad; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(3rem, 12vw, 10rem); font-weight: 800; line-height: .86; text-align: center; text-transform: uppercase; }
 @media (max-width: 640px) {
-  .project-stack-item { top: 76px; height: calc(100svh - 100px); min-height: 380px; }
+  .project-stack-item { top: 76px; height: min(68svh, 520px); min-height: 320px; }
   .project-stack-panel { border-radius: 22px; }
-  .project-stack-wordmark { width: 92%; height: 76%; }
+  .project-stack-wordmark { width: 94%; height: 78%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-curve-flow { animation: none; stroke-dasharray: .035 .965; stroke-dashoffset: 0; }

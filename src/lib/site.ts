@@ -115,7 +115,7 @@ export const defaultSite: SiteContent = {
     word: 'PORTFOLIO',
     eyebrow: 'NABEEL',
     name: 'Muhammed Nabeel MP',
-    sub: 'Graphic Designer | Packaging Designer | Multimedia Specialist',
+    sub: 'Brand & Visual Designer | Packaging Designer | Multimedia Specialist',
     scrollLabel: 'Scroll',
     profileImage: '/char/seated-portrait-cutout-v2.png',
     realImage: '/me-original.jpg',
@@ -200,6 +200,7 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
 function normalizeBrand(site: SiteContent): SiteContent {
+  site.hero.sub = defaultSite.hero.sub
   const image = site.hero.profileImage
   if (
     image === '/char/rig.webp' ||
