@@ -14,6 +14,12 @@ const WORDMARKS: Record<string, { src: string; alt: string }> = {
 export default function Projects() {
   const { site } = useSite()
   const copy = site.content.projects
+  const categories = [...site.categories].sort((a, b) => {
+    const aBrand = a.key.toLowerCase() === 'branding'
+    const bBrand = b.key.toLowerCase() === 'branding'
+    if (aBrand !== bBrand) return aBrand ? -1 : 1
+    return a.index.localeCompare(b.index, undefined, { numeric: true })
+  })
 
   return (
     <section id="projects" className="relative bg-ink py-24 sm:py-32">
@@ -35,7 +41,7 @@ export default function Projects() {
         </div>
 
         <div className="project-stack-list mt-14">
-          {site.categories.map((category, index) => {
+          {categories.map((category, index) => {
             const art = WORDMARKS[category.key]
             const surface = index % 2 === 0 ? 'bg-brand-yellow border-white' : 'bg-white border-brand-yellow'
             return (
