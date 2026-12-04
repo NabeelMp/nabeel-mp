@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Bowlby One SC"', 'system-ui', 'sans-serif'],
-        tall: ['"Bowlby One SC"', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        tall: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
         sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
-        hand: ['"Bowlby One SC"', 'system-ui', 'sans-serif'],
+        hand: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
       },
       colors: {
         // Palette driven by CSS variables (see src/index.css) so it can flip

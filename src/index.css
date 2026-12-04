@@ -3,10 +3,7 @@
 @tailwind utilities;
 
 /*
- * The palette is driven by CSS variables so the whole site can flip between the
- * dark "ink" theme and a light "paper" theme. Tailwind colours (ink/coal/ash/
- * bone/line) map onto these variables in tailwind.config.js. `ember`/`lime`
- * stay fixed accents. `onaccent` is the text colour placed on ember fills.
+ * The portfolio uses brand blue, yellow and white consistently across pages.
  */
 :root,
 .dark,
@@ -15,7 +12,7 @@
   --c-ink: 0 53 173;
   --c-coal: 0 45 148;
   --c-ash: 0 63 190;
-  --c-bone: 244 225 27;
+  --c-bone: 255 255 255;
   --c-line: 244 225 27;
   --c-onaccent: 0 53 173;
 }
@@ -38,8 +35,41 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
 .hero-curve--white .hero-curve-flow { stroke-width: 5px; animation-duration: 5.6s; }
 .hero-curve-flow--delayed { animation-delay: -2.4s; }
 .hero-wordmark { max-height: 62svh; }
-.hero-name { font-family: 'Bowlby One SC', sans-serif; }
+.hero-name { font-family: 'Bricolage Grotesque', sans-serif; }
 @keyframes hero-line-flow { to { stroke-dashoffset: 0; } }
+
+.project-stack-item {
+  position: sticky;
+  top: 88px;
+  height: calc(100svh - 112px);
+  min-height: 360px;
+  margin-bottom: 22px;
+}
+.project-stack-panel {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid;
+  border-radius: 30px;
+  box-shadow: 0 24px 70px rgb(0 20 72 / 28%);
+}
+.project-stack-wordmark {
+  width: min(86%, 1080px);
+  height: 80%;
+  object-fit: contain;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1);
+}
+.project-stack-panel:hover .project-stack-wordmark,
+.project-stack-panel:focus-visible .project-stack-wordmark { transform: scale(1.025) rotate(-.6deg); }
+.project-stack-fallback { color: #0035ad; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(3rem, 12vw, 10rem); font-weight: 800; line-height: .86; text-align: center; text-transform: uppercase; }
+@media (max-width: 640px) {
+  .project-stack-item { top: 76px; height: calc(100svh - 100px); min-height: 380px; }
+  .project-stack-panel { border-radius: 22px; }
+  .project-stack-wordmark { width: 92%; height: 76%; }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-curve-flow { animation: none; stroke-dasharray: .035 .965; stroke-dashoffset: 0; }
 }
