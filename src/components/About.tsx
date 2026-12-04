@@ -28,7 +28,7 @@ export default function About() {
   }, []))
 
   return (
-    <section id="about" ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink py-24 sm:py-28 [background:radial-gradient(ellipse_at_16%_50%,rgba(255,90,31,.12),transparent_45%),radial-gradient(ellipse_at_84%_35%,rgba(215,255,58,.045),transparent_38%),linear-gradient(145deg,#171514,#090909_65%)]">
+    <section id="about" ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden bg-ink py-24 sm:py-28 [background:radial-gradient(ellipse_at_16%_50%,rgba(244,225,27,.12),transparent_45%),radial-gradient(ellipse_at_84%_35%,rgba(244,225,27,.045),transparent_38%),linear-gradient(145deg,#0035ad,#002d94_65%)]">
       <div className="pointer-events-none absolute inset-x-[8%] top-[16%] h-[72%] rounded-[50%] border border-bone/[0.035] bg-[linear-gradient(120deg,rgba(255,255,255,.02),transparent_55%)] [transform:perspective(1000px)_rotateY(-5deg)]" />
       <div className="pointer-events-none absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-ember/10 blur-[120px]" />
       <div className="container-x grid items-center gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
@@ -46,7 +46,7 @@ export default function About() {
               transition={{ duration: 0.55, ease: [0.65, 0, 0.35, 1] }}
             >
               <div className="card absolute inset-0 overflow-hidden [backface-visibility:hidden]">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,90,31,.22),transparent_60%)]" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(244,225,27,.22),transparent_60%)]" />
                 <div className="absolute inset-x-0 bottom-0 top-[6%] flex justify-center">
                   <div className="h-full w-full px-2 pt-5">
                     <SeatedPortrait />

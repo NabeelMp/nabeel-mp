@@ -115,7 +115,7 @@ export const defaultSite: SiteContent = {
     word: 'PORTFOLIO',
     eyebrow: 'NABEEL',
     name: 'Muhammed Nabeel MP',
-    sub: 'Designer · Storyteller',
+    sub: 'Graphic Designer | Packaging Designer | Multimedia Specialist',
     scrollLabel: 'Scroll',
     profileImage: '/char/seated-portrait-cutout-v2.png',
     realImage: '/me-original.jpg',
@@ -187,19 +187,19 @@ export const defaultSite: SiteContent = {
   ],
   process: ['Discover', 'Research', 'Strategy', 'Concept', 'Identity', 'Execution'],
   categories: [
-    { key: 'branding', index: '01', title: 'Branding', short: 'Identity', accent: '#ff5a1f', blurb: 'Identity systems, logos and brand worlds with a spine.' },
-    { key: 'packaging', index: '02', title: 'Packaging', short: 'Structure', accent: '#d7ff3a', blurb: 'Boxes, bottles and labels that beg to be picked up.' },
-    { key: 'package', index: '03', title: 'DESIGNS', short: 'Designs', accent: '#7cc6ff', blurb: 'Complete product packages — from concept to shelf-ready.' },
-    { key: 'video-editing', index: '04', title: 'Video Editing', short: 'Cut', accent: '#ff7ad9', blurb: 'Rhythm, story and pace — edits that keep eyes glued.' },
-    { key: 'motion-graphics', index: '05', title: 'Motion Graphics', short: 'Motion', accent: '#ffd23f', blurb: 'Type, shape and logo animation with personality.' },
-    { key: '3d-animation', index: '06', title: '3D Animation', short: 'Depth', accent: '#9b8cff', blurb: 'Products, scenes and characters rendered in depth.' },
+    { key: 'branding', index: '01', title: 'Branding', short: 'Identity', accent: '#f4e11b', blurb: 'Identity systems, logos and brand worlds with a spine.' },
+    { key: 'packaging', index: '02', title: 'Packaging', short: 'Structure', accent: '#f4e11b', blurb: 'Boxes, bottles and labels that beg to be picked up.' },
+    { key: 'package', index: '03', title: 'DESIGNS', short: 'Designs', accent: '#f4e11b', blurb: 'Complete product packages — from concept to shelf-ready.' },
+    { key: 'video-editing', index: '04', title: 'Video Editing', short: 'Cut', accent: '#f4e11b', blurb: 'Rhythm, story and pace — edits that keep eyes glued.' },
+    { key: 'motion-graphics', index: '05', title: 'Motion Graphics', short: 'Motion', accent: '#f4e11b', blurb: 'Type, shape and logo animation with personality.' },
+    { key: '3d-animation', index: '06', title: '3D Animation', short: 'Depth', accent: '#f4e11b', blurb: 'Products, scenes and characters rendered in depth.' },
   ],
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
   typeof v === 'object' && v !== null && !Array.isArray(v)
 
-function normalizePortrait(site: SiteContent): SiteContent {
+function normalizeBrand(site: SiteContent): SiteContent {
   const image = site.hero.profileImage
   if (
     image === '/char/rig.webp' ||
@@ -209,6 +209,7 @@ function normalizePortrait(site: SiteContent): SiteContent {
   ) {
     site.hero.profileImage = defaultSite.hero.profileImage
   }
+  site.categories = site.categories.map((category) => ({ ...category, accent: '#f4e11b' }))
   return site
 }
 
@@ -234,7 +235,7 @@ export function loadSite(): SiteContent {
     if (isSupabaseConfigured) return defaultSite
     const raw = localStorage.getItem(SITE_KEY)
     if (!raw) return defaultSite
-    return normalizePortrait(merge(defaultSite, JSON.parse(raw)))
+    return normalizeBrand(merge(defaultSite, JSON.parse(raw)))
   } catch {
     return defaultSite
   }
@@ -267,13 +268,15 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true
     if (!isSupabaseConfigured) return
-    void import('./supabase').then(({ supabase }) => {
-      if (!supabase) return
-      return supabase
-        .from('site_settings')
-        .select('content')
-        .eq('id', 'portfolio')
-        .maybeSingle()
+    void import('./supabase')
+      .then(({ supabase }) => {
+        if (!supabase) return undefined
+        return supabase
+          .from('site_settings')
+          .select('content')
+          .eq('id', 'portfolio')
+          .maybeSingle()
+      })
       .then((result) => {
         if (!active) return
         if (!result) {
@@ -287,7 +290,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
           return
         }
         if (data?.content) {
-          const shared = normalizePortrait(merge(defaultSite, data.content))
+          const shared = normalizeBrand(merge(defaultSite, data.content))
           setSite(shared)
           persist(shared)
         }
@@ -328,14 +331,15 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const save = useCallback((next: SiteContent) => {
-    setSite(next)
-    persist(next)
-    persistShared(next)
+    const branded = normalizeBrand(next)
+    setSite(branded)
+    persist(branded)
+    persistShared(branded)
   }, [persistShared])
 
   const update = useCallback((patch: Partial<SiteContent>) => {
     setSite((prev) => {
-      const next = { ...prev, ...patch }
+      const next = normalizeBrand({ ...prev, ...patch })
       persist(next)
       persistShared(next)
       return next

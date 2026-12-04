@@ -3,10 +3,9 @@ import { useLocation } from 'react-router-dom'
 import Nav from '../components/Nav'
 import Hero from '../components/Hero'
 import About from '../components/About'
+import Projects from '../components/Projects'
 import WhatIDo from '../components/WhatIDo'
 import HowIWork from '../components/HowIWork'
-import Projects from '../components/Projects'
-import Reviews from '../components/Reviews'
 import Contact from '../components/Contact'
 import { scrollToId } from '../lib/scroll'
 
@@ -24,10 +23,9 @@ export default function Home() {
       <main>
         <Hero />
         <About />
+        <Projects />
         <WhatIDo />
         <HowIWork />
-        <Projects />
-        <Reviews />
         <Contact />
       </main>
     </>

@@ -22,7 +22,7 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
       <motion.span
         layout
         transition={{ type: 'spring', stiffness: 420, damping: 30 }}
-        className={`absolute top-1 h-7 w-7 rounded-full bg-ember shadow-[0_4px_14px_rgba(255,90,31,.4)] ${isDark ? 'left-1' : 'left-[36px]'}`}
+        className={`absolute top-1 h-7 w-7 rounded-full bg-ember shadow-[0_4px_14px_rgba(244,225,27,.4)] ${isDark ? 'left-1' : 'left-[36px]'}`}
       />
       <span className="relative z-10 grid place-items-center">
         <Moon size={14} className={isDark ? 'text-onaccent' : 'text-bone/45'} />

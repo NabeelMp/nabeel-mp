@@ -176,7 +176,7 @@ function ChairBack() {
       </defs>
       {/* headrest + tall back */}
       <rect x="236" y="250" width="260" height="230" rx="80" fill="url(#leather)" stroke="#3a3a3a" strokeWidth="3" />
-      <rect x="300" y="276" width="132" height="14" rx="7" fill="#ff5a1f" opacity=".9" />
+      <rect x="300" y="276" width="132" height="14" rx="7" fill="#f4e11b" opacity=".9" />
       <path d="M150 480 C150 430 200 410 366 410 C532 410 582 430 582 480 L600 1150 L132 1150 Z" fill="url(#leather)" stroke="#3a3a3a" strokeWidth="3" />
     </svg>
   )
@@ -199,7 +199,7 @@ function ChairFront({ wheel }: { wheel: MotionValue<number> }) {
       {/* seat cushion overlapping the hips */}
       <ellipse cx="366" cy="1150" rx="300" ry="34" fill="#2a2a2a" opacity=".9" />
       <path d="M96 1168 C96 1150 120 1140 150 1140 L582 1140 C612 1140 636 1150 636 1168 L626 1236 C624 1252 610 1262 590 1262 L142 1262 C122 1262 108 1252 106 1236 Z" fill="url(#seat)" stroke="#444" strokeWidth="3" />
-      <path d="M140 1160 H592" stroke="#ff5a1f" strokeWidth="4" strokeLinecap="round" opacity=".85" />
+      <path d="M140 1160 H592" stroke="#f4e11b" strokeWidth="4" strokeLinecap="round" opacity=".85" />
       {/* gas lift */}
       <rect x="340" y="1262" width="52" height="40" rx="8" fill="#1c1c1c" />
       <rect x="350" y="1300" width="32" height="150" rx="10" fill="url(#chrome)" />
@@ -211,7 +211,7 @@ function ChairFront({ wheel }: { wheel: MotionValue<number> }) {
       {WHEELS.map(([x, y], i) => (
         <motion.g key={`w${i}`} style={{ rotate: wheel, originX: `${x}px`, originY: `${y}px` }}>
           <circle cx={x} cy={y} r="18" fill="#0d0d0d" stroke="#3d3d3d" strokeWidth="5" />
-          <line x1={x - 12} y1={y} x2={x + 12} y2={y} stroke="#ff5a1f" strokeWidth="3" />
+          <line x1={x - 12} y1={y} x2={x + 12} y2={y} stroke="#f4e11b" strokeWidth="3" />
         </motion.g>
       ))}
     </svg>
@@ -383,7 +383,7 @@ export default function Character({ enter = false, chair = false, snapSignal = 0
             animate={{ opacity: 1, scale: 1, y: 0, rotate: -4 }}
             exit={{ opacity: 0, scale: 0.6, y: -8 }}
             transition={{ type: 'spring', stiffness: 380, damping: 18 }}
-            className="absolute right-[-4%] top-[2%] z-20 origin-bottom-left rounded-2xl rounded-bl-sm bg-bone px-4 py-1.5 font-hand text-2xl font-bold text-ink shadow-[0_10px_30px_rgba(255,90,31,.35)] sm:text-3xl"
+            className="absolute right-[-4%] top-[2%] z-20 origin-bottom-left rounded-2xl rounded-bl-sm bg-bone px-4 py-1.5 font-hand text-2xl font-bold text-ink shadow-[0_10px_30px_rgba(244,225,27,.35)] sm:text-3xl"
           >
             {bubble}
           </motion.div>

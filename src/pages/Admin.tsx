@@ -26,7 +26,6 @@ import {
   X,
 } from 'lucide-react'
 import Stars from '../components/Stars'
-import ThemeToggle from '../components/ThemeToggle'
 import {
   CategoriesEditor,
   ContactEditor,
@@ -805,7 +804,7 @@ function SecurityTab({ onToast }: { onToast: (m: string) => void }) {
 function StatCard({ icon: Icon, label, value, accent }: { icon: typeof BarChart3; label: string; value: string | number; accent?: string }) {
   return (
     <div className="card flex items-center gap-4 p-5">
-      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl" style={{ background: `${accent ?? '#ff5a1f'}22`, color: accent ?? '#ff5a1f' }}>
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl" style={{ background: `${accent ?? '#f4e11b'}22`, color: accent ?? '#f4e11b' }}>
         <Icon size={22} />
       </span>
       <div>
@@ -829,9 +828,9 @@ function Dashboard({ go }: { go: (t: Tab) => void }) {
     <div className="grid gap-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard icon={Boxes} label="Projects" value={works.length} />
-        <StatCard icon={MessageSquareQuote} label="Reviews" value={reviews.length} accent="#d7ff3a" />
-        <StatCard icon={Star} label="Avg rating" value={avg} accent="#ffd23f" />
-        <StatCard icon={Layers} label="Disciplines" value={site.categories.length} accent="#7cc6ff" />
+        <StatCard icon={MessageSquareQuote} label="Reviews" value={reviews.length} accent="#f4e11b" />
+        <StatCard icon={Star} label="Avg rating" value={avg} accent="#f4e11b" />
+        <StatCard icon={Layers} label="Disciplines" value={site.categories.length} accent="#f4e11b" />
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
@@ -928,7 +927,6 @@ export default function Admin() {
             {!isSupabaseReady && <span className="chip hidden !text-[9px] text-ember sm:inline-flex">demo mode</span>}
           </div>
           <div className="flex items-center gap-2">
-            <ThemeToggle />
             <SiteSettingsBar onToast={setToast} />
             <Link to="/" className="btn-ghost !px-4 !py-2 !text-xs" title="Back to portfolio">
               <ArrowLeft size={14} /> <span className="hidden sm:inline">Exit</span>

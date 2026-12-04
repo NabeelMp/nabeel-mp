@@ -10,18 +10,9 @@
     <meta property="og:description" content="Graphic designer, brand designer and multimedia expert." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-ink text-bone">
-    <script>
-      // Apply the saved theme before first paint to avoid a flash of the wrong palette.
-      try {
-        var t = localStorage.getItem('nabeel.theme');
-        var light = t === 'light';
-        document.documentElement.classList.add(light ? 'light' : 'dark');
-        document.documentElement.style.colorScheme = light ? 'light' : 'dark';
-      } catch (e) {}
-    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

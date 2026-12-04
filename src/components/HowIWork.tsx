@@ -48,7 +48,7 @@ export default function HowIWork() {
               />
               <motion.span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-[17px] hidden h-[7px] w-[7px] rounded-full bg-ember shadow-[0_0_14px_rgba(255,90,31,.8)] md:block"
+                className="pointer-events-none absolute top-[17px] hidden h-[7px] w-[7px] rounded-full bg-ember shadow-[0_0_14px_rgba(244,225,27,.8)] md:block"
                 style={{ left: `${lineStart}%` }}
                 animate={{ left: `calc(${lineStart}% + ${progress}%)` }}
                 transition={reduceMotion ? { duration: 0 } : spring}
@@ -105,7 +105,7 @@ export default function HowIWork() {
                     )}
                     <motion.span
                       className="h-[10px] w-[10px] rounded-full bg-ember"
-                      animate={{ scale: selected ? 1.25 : 0.82, boxShadow: selected ? '0 0 0 5px rgba(255,90,31,.13)' : '0 0 0 0px rgba(255,90,31,0)' }}
+                      animate={{ scale: selected ? 1.25 : 0.82, boxShadow: selected ? '0 0 0 5px rgba(244,225,27,.13)' : '0 0 0 0px rgba(244,225,27,0)' }}
                       transition={reduceMotion ? { duration: 0 } : spring}
                     />
                   </span>

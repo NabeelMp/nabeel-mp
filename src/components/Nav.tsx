@@ -2,16 +2,15 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
-import ThemeToggle from './ThemeToggle'
 import { scrollToId } from '../lib/scroll'
 import { useSite } from '../lib/site'
 
 const LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
   { id: 'what-i-do', label: 'What I Do' },
   { id: 'how-i-work', label: 'How I Work' },
-  { id: 'projects', label: 'Projects' },
   { id: 'contact', label: 'Connect' },
 ]
 
@@ -85,13 +84,11 @@ export default function Nav({ alwaysVisible = false }: { alwaysVisible?: boolean
                 ))}
               </ul>
               <div className="hidden items-center gap-2 md:flex">
-                <ThemeToggle />
                 <button onClick={() => go('contact')} className="btn-ember !py-2 !text-[13px]">
                   Let's talk
                 </button>
               </div>
               <div className="flex items-center gap-2 md:hidden">
-                <ThemeToggle />
                 <button aria-label="Menu" onClick={() => setOpen(true)} className="grid h-10 w-10 place-items-center rounded-full bg-bone text-ink">
                   <Menu size={18} />
                 </button>

@@ -4,10 +4,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Bebas Neue"', 'Anton', 'Impact', 'sans-serif'],
-        tall: ['Anton', '"Bebas Neue"', 'Impact', 'sans-serif'],
-        sans: ['Montserrat', 'system-ui', 'sans-serif'],
-        hand: ['Caveat', 'cursive'],
+        display: ['"Bowlby One SC"', 'system-ui', 'sans-serif'],
+        tall: ['"Bowlby One SC"', 'system-ui', 'sans-serif'],
+        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        hand: ['"Bowlby One SC"', 'system-ui', 'sans-serif'],
       },
       colors: {
         // Palette driven by CSS variables (see src/index.css) so it can flip
@@ -18,8 +18,10 @@ export default {
         bone: 'rgb(var(--c-bone) / <alpha-value>)',
         line: 'rgb(var(--c-line) / <alpha-value>)',
         onaccent: 'rgb(var(--c-onaccent) / <alpha-value>)',
-        ember: '#ff5a1f',
-        lime: '#d7ff3a',
+        ember: '#f4e11b',
+        lime: '#f4e11b',
+        'brand-blue': '#0035ad',
+        'brand-yellow': '#f4e11b',
       },
       keyframes: {
         marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },

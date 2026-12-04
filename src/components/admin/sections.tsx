@@ -1,6 +1,6 @@
 import { Plus, RotateCcw, Save, Trash2 } from 'lucide-react'
 import { useSite } from '../../lib/site'
-import { ColorInput, EmptyState, Field, ImageInput, RecordListEditor, Section, StringListEditor, TextArea, TextInput, Toggle } from './ui'
+import { EmptyState, Field, ImageInput, RecordListEditor, Section, StringListEditor, TextArea, TextInput, Toggle } from './ui'
 import type { Category } from '../../lib/types'
 
 /* ------------------------------------------------------------------ General */
@@ -160,7 +160,7 @@ export function ServicesEditor() {
 
 /* ------------------------------------------------------------- Categories */
 
-const blankCategory: Category = { key: '', index: '', title: '', short: '', accent: '#ff5a1f', blurb: '' }
+const blankCategory: Category = { key: '', index: '', title: '', short: '', accent: '#f4e11b', blurb: '' }
 
 export function CategoriesEditor() {
   const { site, update } = useSite()
@@ -194,8 +194,8 @@ export function CategoriesEditor() {
               <Field label="Short label">
                 <TextInput value={c.short} onChange={(v) => setAt(i, { short: v })} />
               </Field>
-              <Field label="Accent colour">
-                <ColorInput value={c.accent} onChange={(v) => setAt(i, { accent: v })} />
+              <Field label="Accent colour" hint="The site uses the fixed brand yellow (#f4e11b).">
+                <div className="input flex items-center gap-2 text-bone/60"><span className="h-4 w-4 rounded-full border border-white/20" style={{ background: '#f4e11b' }} />#f4e11b · Brand yellow</div>
               </Field>
               <Field label="Blurb" className="sm:col-span-2">
                 <TextInput value={c.blurb} onChange={(v) => setAt(i, { blurb: v })} />

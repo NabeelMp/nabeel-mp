@@ -16,7 +16,7 @@ export default function SeatedPortrait({ className = '', entrance = false, inter
       whileHover={reduceMotion ? undefined : { rotateY: 2, rotateX: -1, scale: 1.015 }}
     >
       <motion.div
-        className="pointer-events-none absolute inset-[7%_14%_16%] rounded-[48%] bg-[radial-gradient(ellipse_at_50%_35%,rgba(255,164,107,.25),rgba(255,90,31,.12)_38%,transparent_72%)] blur-2xl"
+        className="pointer-events-none absolute inset-[7%_14%_16%] rounded-[48%] bg-[radial-gradient(ellipse_at_50%_35%,rgba(244,225,27,.25),rgba(244,225,27,.12)_38%,transparent_72%)] blur-2xl"
         animate={reduceMotion ? undefined : { opacity: [0.48, 0.72, 0.48], scale: [0.98, 1.04, 0.98] }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
       />
@@ -35,7 +35,7 @@ export default function SeatedPortrait({ className = '', entrance = false, inter
         transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
       />
       <motion.div
-        className="relative z-[1] h-full w-full drop-shadow-[0_30px_28px_rgba(0,0,0,.54)] drop-shadow-[0_0_22px_rgba(255,113,55,.12)]"
+        className="relative z-[1] h-full w-full drop-shadow-[0_30px_28px_rgba(0,0,0,.54)] drop-shadow-[0_0_22px_rgba(244,225,27,.12)]"
         style={{ transformPerspective: 1200, transformStyle: 'preserve-3d' }}
         animate={reduceMotion ? undefined : { y: [0, -7, 0], rotateZ: [0, 0.35, 0], rotateY: [-0.7, 0.7, -0.7] }}
         transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}

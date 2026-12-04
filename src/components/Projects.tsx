@@ -86,7 +86,7 @@ function Tile({ c, works, i }: { c: Category; works: Work[]; i: number }) {
             <div className="mt-3 flex items-end justify-between gap-4">
               <p className="max-w-[80%] text-[13px] leading-snug text-bone/55">{c.blurb}</p>
               <motion.span
-                animate={{ rotate: hover ? 45 : 0, backgroundColor: hover ? c.accent : 'rgba(242,239,233,0)' }}
+                animate={{ rotate: hover ? 45 : 0, backgroundColor: hover ? c.accent : 'rgba(244,225,27,0)' }}
                 className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-bone/20 text-bone group-hover:text-ink"
               >
                 <ArrowUpRight size={18} />

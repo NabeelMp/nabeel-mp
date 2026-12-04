@@ -218,7 +218,7 @@ export function Toast({ message, onDone }: { message: string | null; onDone: () 
   }, [message, onDone])
   if (!message) return null
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full border border-ember/40 bg-ink/90 px-5 py-2 text-sm text-bone shadow-[0_10px_40px_rgba(255,90,31,.25)] backdrop-blur">
+    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="fixed bottom-6 left-1/2 z-[80] -translate-x-1/2 rounded-full border border-ember/40 bg-ink/90 px-5 py-2 text-sm text-bone shadow-[0_10px_40px_rgba(244,225,27,.25)] backdrop-blur">
       {message}
     </motion.div>
   )
