@@ -11,12 +11,25 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
       duration: 0.9,
       ease: 'easeOut',
       onUpdate: (value) => {
-        if (ref.current) ref.current.textContent = `${Math.round(value)}${suffix}`
+        if (ref.current) ref.current.textContent = `${String(Math.round(value)).padStart(to < 10 ? 2 : 1, '0')}${suffix}`
       },
     })
     return () => counter.stop()
   }, [inView, to, suffix])
-  return <span ref={ref}>0{suffix}</span>
+  return <span ref={ref}>{`${String(0).padStart(to < 10 ? 2 : 1, '0')}${suffix}`}</span>
+}
+
+function ValueCards({ values, side }: { values: string[]; side: 'left' | 'right' }) {
+  return (
+    <div className={`about-values about-values--${side}`} aria-label={side === 'left' ? 'Design principles' : undefined} aria-hidden={side === 'right'}>
+      {values.map((value, index) => (
+        <div className="about-value" key={value}>
+          <span className="about-value-index">0{index + 1}</span>
+          <span>{value}</span>
+        </div>
+      ))}
+    </div>
+  )
 }
 
 export default function About() {
@@ -28,14 +41,7 @@ export default function About() {
     <section id="about" className="about-poster relative overflow-hidden bg-ink">
       <h2 className="sr-only">About {site.profile.name}</h2>
       <div className="about-poster-layout container-x">
-        <div className="about-values" aria-label="Design principles">
-          {values.map((value, index) => (
-            <div className="about-value" key={value}>
-              <span className="about-value-index">0{index + 1}</span>
-              <span>{value}</span>
-            </div>
-          ))}
-        </div>
+        <ValueCards values={values} side="left" />
 
         <div className="about-wordmark-wrap">
           <img
@@ -49,6 +55,17 @@ export default function About() {
           />
         </div>
 
+        <ValueCards values={values} side="right" />
+
+        <div className="about-roles" aria-label="Professional roles">
+          {site.profile.roles.map((role, index) => (
+            <span key={role} className="about-role">
+              {index > 0 && <span className="about-role-dot" aria-hidden="true">·</span>}
+              {role}
+            </span>
+          ))}
+        </div>
+
         <div className="about-stats" aria-label="Experience and project statistics">
           {stats.map((stat) => (
             <div className="about-stat" key={stat.label}>
@@ -58,17 +75,7 @@ export default function About() {
           ))}
         </div>
 
-        <div className="about-copy">
-          <div className="about-roles">
-            {site.profile.roles.map((role, index) => (
-              <span key={role} className="about-role">
-                {index > 0 && <span className="about-role-dot" aria-hidden="true">·</span>}
-                {role}
-              </span>
-            ))}
-          </div>
-          <p>{site.profile.about}</p>
-        </div>
+        <div className="about-copy"><p>{site.profile.about}</p></div>
       </div>
     </section>
   )

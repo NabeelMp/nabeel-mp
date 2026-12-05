@@ -157,7 +157,7 @@ export const defaultSite: SiteContent = {
   profile: {
     name: 'Muhammed Nabeel MP',
     short: 'Nabeel',
-    roles: ['Graphic Designer', 'Brand Designer', 'Multimedia Expert'],
+    roles: ['Visual Designer', 'Multimedia Specialist'],
     tagline: 'Built to be remembered.',
     intro:
       'A branding & visual identity designer building expressive systems for brands with ambition.',
@@ -165,9 +165,9 @@ export const defaultSite: SiteContent = {
       "For the past eight years I've partnered with founders, agencies and cultural institutions to craft identity systems that feel considered, alive and unmistakably theirs. My work sits at the intersection of strategy, typography and a slight obsession with detail — from brand strategy to the smallest kerning pair.",
     values: ['Minimal', 'Purposeful', 'Systematic', 'Creative', 'Timeless', 'Experimental'],
     stats: [
-      { value: 8, suffix: '+', label: 'Years' },
+      { value: 2, suffix: '+', label: 'Years' },
       { value: 120, suffix: '+', label: 'Projects' },
-      { value: 60, suffix: '+', label: 'Studios & founders' },
+      { value: 60, suffix: '+', label: 'Brands' },
     ],
   },
   contact: {
@@ -211,6 +211,7 @@ function normalizeBrand(site: SiteContent): SiteContent {
     site.hero.profileImage = defaultSite.hero.profileImage
   }
   site.categories = site.categories.map((category) => ({ ...category, accent: '#f4e11b' }))
+  if (site.profile.stats[2]?.label === 'Studios & founders') site.profile.stats[2].label = 'Brands'
   return site
 }
 
