@@ -45,7 +45,7 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
 }
 .about-values { display: grid; grid-column: 1; grid-row: 1 / 5; align-content: center; gap: 12px; }
 .about-values--right { grid-column: 3; }
-.about-value { display: grid; min-height: 54px; align-content: center; gap: 3px; border: 1px solid #fff; border-radius: 8px; background: #f4e11b; padding: 8px 10px; color: #0035ad; font-size: 10px; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; }
+.about-value { display: grid; min-height: 54px; align-content: center; justify-items: center; gap: 3px; border: 1px solid #fff; border-radius: 8px; background: #f4e11b; padding: 8px 10px; color: #0035ad; font-size: 10px; font-weight: 700; letter-spacing: .045em; text-align: center; text-transform: uppercase; }
 .about-value-index { color: #0035ad; font-size: 8px; font-weight: 700; }
 .about-wordmark-wrap { grid-column: 2; grid-row: 1; display: grid; width: 100%; height: min(48svh, 500px); place-items: center; }
 .about-wordmark { display: block; width: min(100%, 860px); height: 100%; max-height: min(48svh, 500px); object-fit: contain; }
