@@ -11,9 +11,14 @@ export default function Contact() {
   const { contact, profile, footer, content } = site
   const copy = content.contact
   const recipients = contact.emails.map((email) => email.trim()).filter(Boolean)
-  const mailtoAll = `mailto:${recipients.join(',')}?subject=${encodeURIComponent(
-    "Let's build something remarkable",
-  )}&body=${encodeURIComponent('Hi Nabeel,\n\nI would love to talk about a project.\n\n')}`
+  const composeParams = new URLSearchParams({
+    view: 'cm',
+    fs: '1',
+    to: recipients.join(','),
+    su: "Let's build something remarkable",
+    body: 'Hi Nabeel,\n\nI would love to talk about a project.\n\n',
+  })
+  const gmailComposeUrl = `https://mail.google.com/mail/?${composeParams.toString()}`
   const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     'Hi Nabeel! I saw your portfolio and would love to talk.',
   )}`
@@ -26,6 +31,7 @@ export default function Contact() {
   return (
     <section id="contact" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink">
       <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center py-24 text-center sm:py-28">
+        <p className="eyebrow mb-5">{copy.eyebrow}</p>
         <h2 className="sr-only">Let's talk</h2>
         <img
           src="/lets-talk-wordmark.png"
@@ -42,14 +48,17 @@ export default function Contact() {
         </p>
 
         <motion.a
-          href={mailtoAll}
-          aria-label={`${copy.ctaLabel} — opens an email addressed to ${recipients.join(' and ')}`}
+          href={gmailComposeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${copy.ctaLabel} — opens Gmail compose addressed to ${recipients.join(' and ')}`}
           whileHover={{ y: -2, scale: 1.025 }}
           whileTap={{ scale: 0.98 }}
           transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
-          className="group mt-5 inline-flex items-center gap-3 rounded-xl bg-ember py-2 pl-5 pr-2 text-onaccent shadow-[0_5px_0_rgb(0_53_173_/_35%)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-6 sm:py-2.5 sm:pl-6 sm:pr-2.5"
+          className="group relative mt-5 inline-flex items-center gap-3 overflow-hidden rounded-xl bg-ember py-2 pl-5 pr-2 text-onaccent shadow-[0_5px_0_rgb(0_53_173_/_35%)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-6 sm:py-2.5 sm:pl-6 sm:pr-2.5"
         >
-          <span className="font-display text-xl sm:text-2xl">{copy.ctaLabel}</span>
+          <span aria-hidden="true" className="absolute inset-0 origin-left scale-x-0 bg-white transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100" />
+          <span className="relative font-display text-xl sm:text-2xl">{copy.ctaLabel}</span>
           <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-200 group-hover:rotate-45 sm:h-10 sm:w-10">
             <ArrowUpRight size={19} />
           </span>
@@ -66,7 +75,7 @@ export default function Contact() {
           ))}
         </div>
 
-        <div className="mt-8 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-5 py-3 sm:mt-10 sm:gap-4 sm:px-7 sm:py-4">
+        <div className="mt-8 flex items-center gap-4 sm:mt-10">
           {socials.map(({ label, href, Icon }) => (
             <motion.a
               key={label}

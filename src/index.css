@@ -54,7 +54,7 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
 .about-stats { display: grid; grid-column: 2; grid-row: 3; width: min(100%, 520px); grid-template-columns: repeat(3, minmax(0, 1fr)); justify-self: center; justify-items: center; gap: 12px; text-align: center; }
 .about-stat-number { color: #fff; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2.4rem, 4vw, 3.5rem); font-weight: 500; line-height: .86; letter-spacing: -.055em; }
 .about-stat-label { margin-top: 5px; color: rgb(255 255 255 / 88%); font-size: 9px; line-height: 1.2; }
-.about-copy { grid-column: 2; grid-row: 4; justify-self: center; width: min(100%, 720px); border: 1px solid rgb(255 255 255 / 68%); padding: 10px 16px; color: #fff; text-align: center; }
+.about-copy { grid-column: 2; grid-row: 4; justify-self: center; width: min(100%, 720px); color: #fff; text-align: center; }
 .about-copy > p { color: rgb(255 255 255 / 94%); font-size: 11px; line-height: 1.45; }
 @media (max-width: 700px) {
   .about-poster { padding-block: 88px 40px; }
@@ -68,7 +68,7 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
   .about-stats { grid-column: 1; grid-row: 4; gap: 8px; }
   .about-stat-number { font-size: clamp(2rem, 9vw, 2.8rem); }
   .about-stat-label { font-size: 8px; }
-  .about-copy { grid-column: 1; grid-row: 5; padding: 10px 12px; }
+  .about-copy { grid-column: 1; grid-row: 5; }
 }
 
 .project-stack-item {
