@@ -34,7 +34,7 @@ export function SplitWords({ text, className, delay = 0 }: { text: string; class
           <motion.span
             className="inline-block"
             variants={{ hidden: { y: '110%', rotate: 6 }, shown: { y: 0, rotate: 0 } }}
-            transition={{ duration: 0.42, delay: delay + Math.min(i * 0.025, 0.18), ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.34, delay: delay + Math.min(i * 0.02, 0.14), ease: [0.16, 1, 0.3, 1] }}
           >
             {w}&nbsp;
           </motion.span>

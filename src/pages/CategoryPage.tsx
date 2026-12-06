@@ -44,7 +44,7 @@ export default function CategoryPage() {
               {cat.index} / 06
             </motion.p>
             <h1 className="mt-2 overflow-hidden font-display text-[clamp(4rem,14vw,12rem)] leading-[0.85]">
-              <motion.span className="inline-block" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
+              <motion.span className="inline-block" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}>
                 {cat.title}
               </motion.span>
             </h1>
@@ -75,9 +75,9 @@ export default function CategoryPage() {
             </div>
           ) : (
             <div className="mt-12 columns-1 gap-5 sm:columns-2 xl:columns-3">
-              {designImages.map(({ work, src }) => (
+              {designImages.map(({ work, src }, index) => (
                 <Link key={`${work.id}-${src}`} to={`/projects/${cat.key}/${work.slug}`} className="group mb-5 block break-inside-avoid rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember" aria-label={`Open ${work.title}`}>
-                  <img src={src} alt={work.title} loading="lazy" decoding="async" className="block h-auto w-full rounded-2xl bg-coal/40" />
+                  <img src={src} alt={work.title} loading={index < 2 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'auto'} decoding="async" className="block h-auto w-full rounded-2xl bg-coal/40" />
                   <p className="mt-3 text-sm font-medium text-bone transition-colors duration-200 group-hover:text-ember">{work.title}</p>
                 </Link>
               ))}
@@ -91,12 +91,12 @@ export default function CategoryPage() {
                 initial={{ opacity: 0, y: 34 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.48, delay: (i % 3) * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.36, delay: (i % 3) * 0.025, ease: [0.16, 1, 0.3, 1] }}
               >
                 <Link to={`/projects/${cat.key}/${w.slug}`} className="group block">
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-coal">
                     {w.cover_url && (
-                      <img src={w.cover_url} alt={w.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110" />
+                      <img src={w.cover_url} alt={w.title} loading={i < 2 ? 'eager' : 'lazy'} fetchPriority={i === 0 ? 'high' : 'auto'} decoding="async" className="h-full w-full object-cover transition-transform duration-[450ms] ease-out group-hover:scale-110" />
                     )}
                     <span className="absolute right-4 top-4 grid h-11 w-11 scale-0 place-items-center rounded-full bg-bone text-ink transition-transform duration-300 group-hover:scale-100">
                       <ArrowUpRight size={18} />

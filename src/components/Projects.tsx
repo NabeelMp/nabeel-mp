@@ -20,6 +20,7 @@ export default function Projects() {
     if (aBrand !== bBrand) return aBrand ? -1 : 1
     return a.index.localeCompare(b.index, undefined, { numeric: true })
   })
+  const preloadCategoryPage = () => { void import('../pages/CategoryPage') }
 
   return (
     <section id="projects" className="relative bg-ink py-24 sm:py-32">
@@ -49,6 +50,9 @@ export default function Projects() {
                 <Link
                   to={`/projects/${category.key}`}
                   aria-label={`View ${art?.alt ?? category.title} projects`}
+                  onPointerEnter={preloadCategoryPage}
+                  onFocus={preloadCategoryPage}
+                  onPointerDown={() => { void import('../lib/api').then(({ listWorks }) => listWorks(category.key)).catch(() => undefined) }}
                   className={`project-stack-panel group ${surface}`}
                 >
                   {art ? (

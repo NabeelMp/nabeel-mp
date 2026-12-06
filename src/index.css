@@ -93,7 +93,7 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
   width: min(88%, 1080px);
   height: 82%;
   object-fit: contain;
-  transition: transform .55s cubic-bezier(.2,.8,.2,1);
+  transition: transform .36s cubic-bezier(.2,.8,.2,1);
 }
 .project-stack-panel:hover .project-stack-wordmark,
 .project-stack-panel:focus-visible .project-stack-wordmark { transform: scale(1.025) rotate(-.6deg); }
@@ -112,7 +112,7 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
   .eyebrow { @apply font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.35em] text-bone/50; }
   .h-section { @apply font-display leading-[0.85] tracking-tight text-[clamp(3.5rem,11vw,10rem)]; }
   .chip { @apply inline-flex items-center gap-2 rounded-full border border-line/15 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-bone/70; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-[220ms]; }
   .btn-ember { @apply btn bg-ember text-onaccent hover:bg-bone hover:text-ink hover:scale-[1.03]; }
   .btn-ghost { @apply btn border border-line/20 text-bone hover:border-bone hover:bg-bone hover:text-ink; }
   .card { @apply rounded-[28px] border border-line/10 bg-coal; }

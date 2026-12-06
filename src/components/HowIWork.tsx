@@ -30,7 +30,7 @@ export default function HowIWork() {
           initial={reduceMotion ? false : { opacity: 0, y: 12, letterSpacing: '0.75em' }}
           whileInView={{ opacity: 1, y: 0, letterSpacing: '0.5em' }}
           viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
         >
           {site.content.whatIDo.processEyebrow || 'How I work'}
         </motion.h2>
@@ -100,7 +100,7 @@ export default function HowIWork() {
                         className="absolute inset-[-5px] rounded-full border border-ember/40"
                         initial={{ opacity: 0.7, scale: 0.8 }}
                         animate={{ opacity: [0.55, 0], scale: [0.85, 1.35] }}
-                        transition={{ duration: 1.4, repeat: Infinity, ease: 'easeOut' }}
+                        transition={{ duration: 1, repeat: Infinity, ease: 'easeOut' }}
                       />
                     )}
                     <motion.span

@@ -1,9 +1,7 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Lock } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import { useSite } from '../lib/site'
 import { BehanceIcon, InstagramIcon, WhatsAppIcon } from './BrandIcons'
-import { Reveal, SplitWords } from './Reveal'
 import { scrollToId } from '../lib/scroll'
 
 const year = new Date().getFullYear()
@@ -12,66 +10,64 @@ export default function Contact() {
   const { site } = useSite()
   const { contact, profile, footer, content } = site
   const copy = content.contact
-  const to = contact.emails.map((e) => e.trim()).filter(Boolean).join(',')
-  const mailtoAll = `mailto:${to}?subject=${encodeURIComponent(
+  const recipients = contact.emails.map((email) => email.trim()).filter(Boolean)
+  const mailtoAll = `mailto:${recipients.join(',')}?subject=${encodeURIComponent(
     "Let's build something remarkable",
   )}&body=${encodeURIComponent('Hi Nabeel,\n\nI would love to talk about a project.\n\n')}`
   const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
     'Hi Nabeel! I saw your portfolio and would love to talk.',
   )}`
-  const instagramUrl = `https://www.instagram.com/${contact.instagram}/`
-  const behanceUrl = `https://www.behance.net/${contact.behance}`
   const socials = [
     { label: 'WhatsApp', href: whatsappUrl, Icon: WhatsAppIcon },
-    { label: 'Instagram', href: instagramUrl, Icon: InstagramIcon },
-    { label: 'Behance', href: behanceUrl, Icon: BehanceIcon },
+    { label: 'Instagram', href: `https://www.instagram.com/${contact.instagram}/`, Icon: InstagramIcon },
+    { label: 'Behance', href: `https://www.behance.net/${contact.behance}`, Icon: BehanceIcon },
   ]
+
   return (
-    <section id="contact" className="grain relative flex min-h-[100svh] flex-col overflow-hidden bg-ink">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember/15 blur-[120px]" />
+    <section id="contact" className="relative flex min-h-[100svh] flex-col overflow-hidden bg-ink">
+      <div className="container-x relative z-10 flex flex-1 flex-col items-center justify-center py-24 text-center sm:py-28">
+        <h2 className="sr-only">Let's talk</h2>
+        <img
+          src="/lets-talk-wordmark.png"
+          alt="Let's talk!"
+          width="1552"
+          height="501"
+          loading="lazy"
+          decoding="async"
+          className="h-auto max-h-[34svh] w-[min(92vw,1040px)] object-contain"
+        />
 
-      <div className="container-x relative flex flex-1 flex-col items-center justify-center py-24 text-center sm:py-32">
-        <Reveal>
-          <p className="eyebrow">{copy.eyebrow}</p>
-        </Reveal>
-        <h2 className="mt-5 font-display text-[clamp(4rem,14vw,12rem)] leading-[0.85]">
-          <SplitWords text={copy.title} />
-          <SplitWords text={copy.titleAccent} className="text-ember" delay={0.08} />
-        </h2>
-        <Reveal delay={0.1}>
-          <p className="mx-auto mt-6 max-w-md text-[15px] leading-relaxed text-bone/55 sm:text-base">{copy.lead}</p>
-        </Reveal>
+        <p className="mx-auto mt-7 max-w-md text-[12px] leading-relaxed text-white sm:mt-9 sm:text-[13px]">
+          {copy.lead}
+        </p>
 
-        <Reveal delay={0.18} className="mt-10">
-          <motion.a
-            href={mailtoAll}
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.97 }}
-            className="group relative inline-flex items-center gap-4 overflow-hidden rounded-full bg-ember py-3 pl-8 pr-3 text-onaccent sm:py-4 sm:pl-10"
-          >
-            <span className="absolute inset-0 origin-left scale-x-0 bg-bone transition-transform duration-500 ease-out group-hover:scale-x-100" />
-            <span className="relative font-display text-2xl tracking-wide sm:text-3xl">{copy.ctaLabel}</span>
-            <span className="relative grid h-11 w-11 place-items-center rounded-full bg-ink text-bone transition-transform duration-500 group-hover:rotate-45 sm:h-12 sm:w-12">
-              <ArrowUpRight size={20} />
+        <motion.a
+          href={mailtoAll}
+          aria-label={`${copy.ctaLabel} — opens an email addressed to ${recipients.join(' and ')}`}
+          whileHover={{ y: -2, scale: 1.025 }}
+          whileTap={{ scale: 0.98 }}
+          transition={{ duration: 0.2, ease: [0.2, 0.8, 0.2, 1] }}
+          className="group mt-5 inline-flex items-center gap-3 rounded-xl bg-ember py-2 pl-5 pr-2 text-onaccent shadow-[0_5px_0_rgb(0_53_173_/_35%)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-6 sm:py-2.5 sm:pl-6 sm:pr-2.5"
+        >
+          <span className="font-display text-xl sm:text-2xl">{copy.ctaLabel}</span>
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-200 group-hover:rotate-45 sm:h-10 sm:w-10">
+            <ArrowUpRight size={19} />
+          </span>
+        </motion.a>
+
+        <div className="mt-4 flex flex-col items-center gap-1 text-[11px] text-white/75 sm:mt-5 sm:flex-row sm:gap-3 sm:text-xs">
+          {recipients.map((email, index) => (
+            <span key={email} className="flex items-center gap-3">
+              {index > 0 && <span className="hidden h-1 w-1 rounded-full bg-white/70 sm:block" />}
+              <a href={`mailto:${email}`} className="transition-colors duration-200 hover:text-ember">
+                {email}
+              </a>
             </span>
-          </motion.a>
-        </Reveal>
+          ))}
+        </div>
 
-        <Reveal delay={0.24}>
-          <div className="mt-6 flex flex-col items-center gap-1 text-sm text-bone/55 sm:flex-row sm:gap-3">
-            {contact.emails.map((e, i) => (
-              <span key={e} className="flex items-center gap-3">
-                {i > 0 && <span className="hidden h-1 w-1 rounded-full bg-bone/30 sm:block" />}
-                <a href={`mailto:${e}`} className="transition-colors hover:text-ember">
-                  {e}
-                </a>
-              </span>
-            ))}
-          </div>
-        </Reveal>
-
-        <div className="mt-12 flex items-center gap-4">
-          {socials.map(({ label, href, Icon }, i) => (
+        <div className="mt-8 flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] px-5 py-3 sm:mt-10 sm:gap-4 sm:px-7 sm:py-4">
+          {socials.map(({ label, href, Icon }) => (
             <motion.a
               key={label}
               href={href}
@@ -79,36 +75,23 @@ export default function Contact() {
               rel="noreferrer"
               aria-label={label}
               title={label}
-              initial={{ opacity: 0, y: 20, scale: 0.6 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: false }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.12 + i * 0.045 }}
-              whileHover={{ y: -6, rotate: i % 2 ? 8 : -8 }}
-              className="grid h-14 w-14 place-items-center rounded-full border border-bone/15 text-bone transition-colors hover:border-ember hover:bg-ember hover:text-onaccent"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white transition-colors duration-200 hover:border-ember hover:bg-ember hover:text-ink sm:h-11 sm:w-11"
             >
-              <Icon size={22} />
+              <Icon size={18} />
             </motion.a>
           ))}
         </div>
       </div>
 
-      <footer className="container-x relative grid grid-cols-1 items-center gap-3 border-t border-bone/10 py-6 text-center text-[10px] uppercase tracking-[0.25em] text-bone/40 sm:grid-cols-3 sm:text-left">
+      <footer className="container-x relative grid grid-cols-1 items-center gap-3 border-t border-white/10 py-5 text-center text-[9px] uppercase tracking-[0.22em] text-white/45 sm:grid-cols-3 sm:py-6 sm:text-left">
         <span>© {year} {profile.name}</span>
-        <span className="font-display text-xl tracking-[0.1em] text-bone sm:text-center">{footer.tagline}</span>
-        <span className="flex items-center justify-center gap-5 sm:justify-end">
-          {footer.showAdmin && (
-            <Link
-              to="/admin"
-              aria-label={footer.adminLabel}
-              title={footer.adminLabel}
-              className="inline-flex items-center gap-2 transition-colors hover:text-ember"
-            >
-              <Lock size={13} />
-              {footer.adminLabel}
-            </Link>
-          )}
+        <span className="font-display text-lg tracking-[0.1em] text-white sm:text-center">{footer.tagline}</span>
+        <span className="flex items-center justify-center sm:justify-end">
           {footer.showBackToTop && (
-            <button onClick={() => scrollToId('home', 1400)} className="uppercase transition-colors hover:text-ember">
+            <button onClick={() => scrollToId('home', 460)} className="uppercase transition-colors duration-200 hover:text-ember">
               {footer.backToTopLabel}
             </button>
           )}

@@ -22,13 +22,6 @@ export function GeneralEditor() {
         <Field label="Back-to-top label">
           <TextInput value={site.footer.backToTopLabel} onChange={(v) => update({ footer: { ...site.footer, backToTopLabel: v } })} />
         </Field>
-        <Field label="Footer admin link text" hint="Rename the admin link shown in the footer.">
-          <TextInput value={site.footer.adminLabel} onChange={(v) => update({ footer: { ...site.footer, adminLabel: v } })} />
-        </Field>
-        <div className="flex items-end justify-between gap-4 rounded-2xl border border-line/10 bg-ash/50 px-4 py-3">
-          <span className="text-xs text-bone/60">Show admin link</span>
-          <Toggle checked={site.footer.showAdmin} label="Show admin link" onChange={(v) => update({ footer: { ...site.footer, showAdmin: v } })} />
-        </div>
         <div className="flex items-end justify-between gap-4 rounded-2xl border border-line/10 bg-ash/50 px-4 py-3">
           <span className="text-xs text-bone/60">Show back-to-top</span>
           <Toggle checked={site.footer.showBackToTop} label="Show back to top" onChange={(v) => update({ footer: { ...site.footer, showBackToTop: v } })} />

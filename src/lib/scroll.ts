@@ -1,4 +1,4 @@
-export function smoothScrollTo(target: number, maxDuration = 700) {
+export function smoothScrollTo(target: number, maxDuration = 520) {
   const start = window.scrollY
   const delta = target - start
   if (Math.abs(delta) < 2) return Promise.resolve()
@@ -7,7 +7,7 @@ export function smoothScrollTo(target: number, maxDuration = 700) {
     return Promise.resolve()
   }
 
-  const duration = Math.min(maxDuration, Math.max(260, Math.min(620, Math.abs(delta) * 0.13)))
+  const duration = Math.min(maxDuration, Math.max(190, Math.min(480, Math.abs(delta) * 0.1)))
   const t0 = performance.now()
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2)
   return new Promise<void>((resolve) => {

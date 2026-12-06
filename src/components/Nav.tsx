@@ -105,7 +105,7 @@ export default function Nav({ alwaysVisible = false }: { alwaysVisible?: boolean
             initial={{ clipPath: 'circle(0% at 92% 6%)' }}
             animate={{ clipPath: 'circle(150% at 92% 6%)' }}
             exit={{ clipPath: 'circle(0% at 92% 6%)' }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.42, ease: [0.76, 0, 0.24, 1] }}
           >
             <button aria-label="Close" onClick={() => setOpen(false)} className="ml-auto grid h-11 w-11 place-items-center rounded-full bg-bone text-ink">
               <X size={18} />

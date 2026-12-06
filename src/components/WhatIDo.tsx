@@ -36,16 +36,16 @@ export default function WhatIDo() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.48, delay: (i % 3) * 0.04, ease }}
+                transition={{ duration: 0.36, delay: (i % 3) * 0.025, ease }}
                 className="group relative overflow-hidden border-b border-r border-ink/10"
               >
-                <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-out group-hover:scale-y-100" />
-                <div className="relative flex h-full min-h-[240px] flex-col p-7 transition-colors duration-500 group-hover:text-bone sm:p-9">
+                <span className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-[360ms] ease-out group-hover:scale-y-100" />
+                <div className="relative flex h-full min-h-[240px] flex-col p-7 transition-colors duration-[360ms] group-hover:text-bone sm:p-9">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold tracking-[0.2em] text-ink/40 transition-colors group-hover:text-bone/50">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 transition-all duration-500 group-hover:rotate-[-12deg] group-hover:border-ember group-hover:bg-ember group-hover:text-onaccent">
+                    <span className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 transition-all duration-[360ms] group-hover:rotate-[-12deg] group-hover:border-ember group-hover:bg-ember group-hover:text-onaccent">
                       <Icon size={18} strokeWidth={1.75} />
                     </span>
                   </div>

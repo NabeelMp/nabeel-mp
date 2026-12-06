@@ -9,6 +9,73 @@ const getSupabase = () => isSupabaseConfigured
 // Without Supabase env vars the site runs on seed data persisted to localStorage (demo mode).
 const LS_WORKS = 'nabeel.works'
 const LS_REVIEWS = 'nabeel.reviews'
+const WORKS_CACHE_PREFIX = 'nabeel.works.cache.v1:'
+const WORKS_CACHE_TTL = 45_000
+const worksCache = new Map<string, { at: number; rows: Work[] }>()
+const worksRequests = new Map<string, Promise<Work[]>>()
+let worksRevision = 0
+
+const worksKey = (category?: CategoryKey) => category ?? '*'
+
+function cacheWorks(key: string, rows: Work[]) {
+  worksCache.set(key, { at: Date.now(), rows })
+  if (!isSupabaseConfigured || typeof window === 'undefined') return
+  try {
+    const serialized = JSON.stringify(rows)
+    if (serialized.length < 1_500_000) sessionStorage.setItem(`${WORKS_CACHE_PREFIX}${key}`, serialized)
+  } catch {
+    // Cache is only an optimization; the network result remains usable without it.
+  }
+}
+
+function invalidateWorksCache() {
+  worksRevision += 1
+  worksCache.clear()
+  worksRequests.clear()
+  if (typeof window === 'undefined') return
+  try {
+    for (let i = sessionStorage.length - 1; i >= 0; i -= 1) {
+      const key = sessionStorage.key(i)
+      if (key?.startsWith(WORKS_CACHE_PREFIX)) sessionStorage.removeItem(key)
+    }
+  } catch {
+    // Ignore restricted storage; the in-memory cache has still been cleared.
+  }
+}
+
+/** Read the last session's category data immediately while a fresh shared copy loads. */
+export function getCachedWorks(category?: CategoryKey): Work[] | null {
+  if (typeof window === 'undefined') return null
+  if (!isSupabaseConfigured) {
+    const all = [...read<Work[]>(LS_WORKS, seedWorks)].sort(byNewest)
+    return category ? all.filter((work) => work.category === category) : all
+  }
+
+  const key = worksKey(category)
+  const memory = worksCache.get(key)?.rows
+  if (memory) return memory
+  try {
+    const raw = sessionStorage.getItem(`${WORKS_CACHE_PREFIX}${key}`)
+    if (raw) {
+      const rows = JSON.parse(raw) as Work[]
+      if (Array.isArray(rows)) {
+        worksCache.set(key, { at: 0, rows })
+        return rows
+      }
+    }
+    if (category) {
+      const all = sessionStorage.getItem(`${WORKS_CACHE_PREFIX}*`)
+      if (all) {
+        const rows = JSON.parse(all) as Work[]
+        if (Array.isArray(rows)) return rows.filter((work) => work.category === category)
+      }
+    }
+  } catch {
+    // A malformed or unavailable cache must not block the authoritative request.
+  }
+  return null
+}
+
 const read = <T,>(key: string, fallback: T): T => {
   try {
     const raw = localStorage.getItem(key)
@@ -21,17 +88,38 @@ const write = (key: string, value: unknown) => localStorage.setItem(key, JSON.st
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2))
 const byNewest = <T extends { created_at: string }>(a: T, b: T) => b.created_at.localeCompare(a.created_at)
 
-export async function listWorks(category?: CategoryKey): Promise<Work[]> {
-  const { supabase } = await getSupabase()
-  if (supabase) {
-    let q = supabase.from('works').select('*').order('created_at', { ascending: false })
-    if (category) q = q.eq('category', category)
-    const { data, error } = await q
-    if (!error) return (data ?? []) as Work[]
-    console.warn('Supabase works unavailable, showing starter content:', error.message)
+export async function listWorks(category?: CategoryKey, options: { refresh?: boolean } = {}): Promise<Work[]> {
+  const key = worksKey(category)
+  const cached = worksCache.get(key)
+  if (!options.refresh && cached && Date.now() - cached.at < WORKS_CACHE_TTL) return cached.rows
+  const pending = worksRequests.get(key)
+  if (pending) return pending
+
+  const revision = worksRevision
+  const request = (async () => {
+    const { supabase } = await getSupabase()
+    if (supabase) {
+      let q = supabase.from('works').select('*').order('created_at', { ascending: false })
+      if (category) q = q.eq('category', category)
+      const { data, error } = await q
+      if (!error) {
+        const rows = (data ?? []) as Work[]
+        if (revision === worksRevision) cacheWorks(key, rows)
+        return rows
+      }
+      console.warn('Supabase works unavailable, showing starter content:', error.message)
+    }
+    const all = [...read<Work[]>(LS_WORKS, seedWorks)].sort(byNewest)
+    const rows = category ? all.filter((work) => work.category === category) : all
+    if (revision === worksRevision) cacheWorks(key, rows)
+    return rows
+  })()
+  worksRequests.set(key, request)
+  const clearRequest = () => {
+    if (worksRequests.get(key) === request) worksRequests.delete(key)
   }
-  const all = [...read<Work[]>(LS_WORKS, seedWorks)].sort(byNewest)
-  return category ? all.filter((w) => w.category === category) : all
+  void request.then(clearRequest, clearRequest)
+  return request
 }
 
 /** Keep open portfolio pages in sync with project edits from the admin or another browser. */
@@ -39,7 +127,10 @@ export function subscribeToWorks(onChange: () => void): () => void {
   if (typeof window === 'undefined') return () => undefined
 
   const refreshWhenVisible = () => {
-    if (document.visibilityState === 'visible') onChange()
+    if (document.visibilityState === 'visible') {
+      invalidateWorksCache()
+      onChange()
+    }
   }
   const refreshFromStorage = (event: StorageEvent) => {
     if (event.key === 'nabeel.works' || event.key === null) refreshWhenVisible()
@@ -53,7 +144,10 @@ export function subscribeToWorks(onChange: () => void): () => void {
   void getSupabase().then(({ supabase }) => {
     if (!supabase || disposed) return
     channel = supabase.channel('portfolio-works-live')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'works' }, onChange)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'works' }, () => {
+        invalidateWorksCache()
+        onChange()
+      })
       .subscribe()
   })
 
@@ -81,10 +175,12 @@ export async function createWork(work: NewWork): Promise<Work> {
   if (supabase) {
     const { data, error } = await supabase.from('works').insert(work).select().single()
     if (error) throw error
+    invalidateWorksCache()
     return data as Work
   }
   const created: Work = { ...work, id: uid(), created_at: new Date().toISOString() }
   write(LS_WORKS, [created, ...read<Work[]>(LS_WORKS, seedWorks)])
+  invalidateWorksCache()
   return created
 }
 
@@ -95,10 +191,12 @@ export async function createWorks(works: NewWork[]): Promise<void> {
   if (supabase) {
     const { error } = await supabase.from('works').insert(works)
     if (error) throw error
+    invalidateWorksCache()
     return
   }
   const created = works.map((work) => ({ ...work, id: uid(), created_at: new Date().toISOString() }))
   write(LS_WORKS, [...created, ...read<Work[]>(LS_WORKS, seedWorks)])
+  invalidateWorksCache()
 }
 
 export async function updateWork(id: string, patch: Partial<NewWork>): Promise<Work> {
@@ -106,6 +204,7 @@ export async function updateWork(id: string, patch: Partial<NewWork>): Promise<W
   if (supabase) {
     const { data, error } = await supabase.from('works').update(patch).eq('id', id).select().single()
     if (error) throw error
+    invalidateWorksCache()
     return data as Work
   }
   const all = read<Work[]>(LS_WORKS, seedWorks)
@@ -113,6 +212,7 @@ export async function updateWork(id: string, patch: Partial<NewWork>): Promise<W
   if (!current) throw new Error('Work not found')
   const updated: Work = { ...current, ...patch }
   write(LS_WORKS, all.map((w) => (w.id === id ? updated : w)))
+  invalidateWorksCache()
   return updated
 }
 
@@ -121,10 +221,12 @@ export async function deleteWork(id: string): Promise<void> {
   if (supabase) {
     const { error } = await supabase.from('works').delete().eq('id', id)
     if (error) throw error
+    invalidateWorksCache()
     return
   }
   write(LS_WORKS, read<Work[]>(LS_WORKS, seedWorks).filter((w) => w.id !== id))
   write(LS_REVIEWS, read<Review[]>(LS_REVIEWS, seedReviews).filter((r) => r.work_id !== id))
+  invalidateWorksCache()
 }
 
 export async function listReviews(opts: { workId?: string; fiveStarOnly?: boolean } = {}): Promise<Review[]> {

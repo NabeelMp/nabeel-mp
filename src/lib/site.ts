@@ -106,7 +106,7 @@ export const defaultSite: SiteContent = {
     'Muhammed Nabeel MP — graphic designer, brand designer and multimedia expert. Branding, packaging, video editing, motion graphics and 3D animation.',
   footer: {
     adminLabel: 'Admin',
-    showAdmin: true,
+    showAdmin: false,
     backToTopLabel: 'Back to top ↑',
     showBackToTop: true,
     tagline: 'NABEEL.',
@@ -151,7 +151,7 @@ export const defaultSite: SiteContent = {
       title: "Let's",
       titleAccent: 'talk.',
       lead: 'Have a brand, a product or a story that needs a voice? Tell me about it.',
-      ctaLabel: 'Start a project',
+      ctaLabel: 'Start Project',
     },
   },
   profile: {
@@ -201,6 +201,8 @@ const isObject = (v: unknown): v is Record<string, unknown> =>
 
 function normalizeBrand(site: SiteContent): SiteContent {
   site.hero.sub = defaultSite.hero.sub
+  site.footer.showAdmin = false
+  if (site.content.contact.ctaLabel === 'Start a project') site.content.contact.ctaLabel = 'Start Project'
   const image = site.hero.profileImage
   if (
     image === '/char/rig.webp' ||
