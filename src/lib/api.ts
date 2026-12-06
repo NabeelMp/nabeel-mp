@@ -88,10 +88,10 @@ const write = (key: string, value: unknown) => localStorage.setItem(key, JSON.st
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2))
 const byNewest = <T extends { created_at: string }>(a: T, b: T) => b.created_at.localeCompare(a.created_at)
 
-export async function listWorks(category?: CategoryKey, options: { refresh?: boolean } = {}): Promise<Work[]> {
+export async function listWorks(category?: CategoryKey): Promise<Work[]> {
   const key = worksKey(category)
   const cached = worksCache.get(key)
-  if (!options.refresh && cached && Date.now() - cached.at < WORKS_CACHE_TTL) return cached.rows
+  if (cached && Date.now() - cached.at < WORKS_CACHE_TTL) return cached.rows
   const pending = worksRequests.get(key)
   if (pending) return pending
 

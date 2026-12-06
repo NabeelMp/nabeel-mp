@@ -12,7 +12,7 @@ export function useWorks(category?: CategoryKey) {
     setWorks(getCachedWorks(category))
     const refresh = () => {
       const request = ++latestRequest
-      void listWorks(category, { refresh: true })
+      void listWorks(category)
         .then((next) => { if (active && request === latestRequest) setWorks(next) })
         .catch((error) => {
           console.error('Could not load portfolio projects:', error)
