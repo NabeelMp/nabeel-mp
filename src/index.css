@@ -78,6 +78,14 @@ body { @apply bg-ink text-bone font-sans antialiased; overflow-x: hidden; transi
   min-height: 360px;
   margin-bottom: 22px;
 }
+.section-title-wordmark {
+  display: block;
+  width: min(100%, clamp(220px, 34vw, 390px));
+  height: auto;
+  object-fit: contain;
+}
+.section-title-wordmark--skills { width: min(100%, clamp(220px, 32vw, 370px)); }
+.section-title-wordmark--works { width: min(100%, clamp(220px, 34vw, 390px)); }
 .project-stack-panel {
   position: relative;
   display: grid;

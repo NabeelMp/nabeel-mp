@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useSite } from '../lib/site'
-import { Reveal, SplitWords } from './Reveal'
+import { Reveal } from './Reveal'
 
 const WORDMARKS: Record<string, { src: string; alt: string }> = {
   branding: { src: '/wordmarks/branding.png', alt: 'Branding' },
@@ -30,11 +30,18 @@ export default function Projects() {
             <Reveal>
               <p className="eyebrow">{copy.eyebrow}</p>
             </Reveal>
-            <h2 className="h-section mt-4">
-              <SplitWords text={copy.title} />
-              <br />
-              <SplitWords text={copy.titleAccent} className="text-ember" delay={0.1} />
-            </h2>
+            <Reveal>
+              <h2 className="mt-5">
+                <img
+                  src="/wordmarks/works.png"
+                  alt="Works"
+                  width={818}
+                  height={372}
+                  decoding="async"
+                  className="section-title-wordmark section-title-wordmark--works"
+                />
+              </h2>
+            </Reveal>
           </div>
           <Reveal delay={0.2}>
             <p className="max-w-sm text-[15px] text-white/75">{copy.lead}</p>
