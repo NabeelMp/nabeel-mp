@@ -35,7 +35,7 @@ function ProjectStackItem({
     let active = true
     let observer: IntersectionObserver | undefined
     const loadPreviews = () => {
-      void listWorkPreviews(category.key, 3)
+      void listWorkPreviews(category.key, 6)
         .then((rows) => { if (active) setPreviews(rows) })
         .catch((error) => console.warn(`Could not load ${category.title} previews:`, error))
     }

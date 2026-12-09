@@ -127,8 +127,8 @@ export async function listWorks(category?: CategoryKey): Promise<Work[]> {
 }
 
 /** Load a few lightweight cards for a group panel without fetching full project galleries. */
-export async function listWorkPreviews(category: CategoryKey, limit = 3): Promise<WorkPreview[]> {
-  const safeLimit = Math.max(1, Math.min(4, Math.floor(limit) || 3))
+export async function listWorkPreviews(category: CategoryKey, limit = 6): Promise<WorkPreview[]> {
+  const safeLimit = Math.max(1, Math.min(8, Math.floor(limit) || 6))
   const key = `${category}:${safeLimit}`
   const cached = workPreviewsCache.get(key)
   if (cached && Date.now() - cached.at < WORKS_CACHE_TTL) return cached.rows
