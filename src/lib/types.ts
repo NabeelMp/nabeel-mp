@@ -26,6 +26,8 @@ export interface Work {
   created_at: string
 }
 
+export type WorkPreview = Pick<Work, 'id' | 'category' | 'title' | 'cover_url' | 'created_at'>
+
 export interface Review {
   id: string
   work_id: string | null

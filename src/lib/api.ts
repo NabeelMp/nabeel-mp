@@ -1,6 +1,6 @@
 import { seedReviews, seedWorks } from './data'
 import { isSupabaseConfigured } from './supabase-config'
-import type { CategoryKey, NewReview, NewWork, Review, Work } from './types'
+import type { CategoryKey, NewReview, NewWork, Review, Work, WorkPreview } from './types'
 
 const getSupabase = () => isSupabaseConfigured
   ? import('./supabase')
@@ -13,6 +13,8 @@ const WORKS_CACHE_PREFIX = 'nabeel.works.cache.v1:'
 const WORKS_CACHE_TTL = 45_000
 const worksCache = new Map<string, { at: number; rows: Work[] }>()
 const worksRequests = new Map<string, Promise<Work[]>>()
+const workPreviewsCache = new Map<string, { at: number; rows: WorkPreview[] }>()
+const workPreviewsRequests = new Map<string, Promise<WorkPreview[]>>()
 let worksRevision = 0
 
 const worksKey = (category?: CategoryKey) => category ?? '*'
@@ -32,6 +34,8 @@ function invalidateWorksCache() {
   worksRevision += 1
   worksCache.clear()
   worksRequests.clear()
+  workPreviewsCache.clear()
+  workPreviewsRequests.clear()
   if (typeof window === 'undefined') return
   try {
     for (let i = sessionStorage.length - 1; i >= 0; i -= 1) {
@@ -120,6 +124,52 @@ export async function listWorks(category?: CategoryKey): Promise<Work[]> {
   }
   void request.then(clearRequest, clearRequest)
   return request
+}
+
+/** Load a few lightweight cards for a group panel without fetching full project galleries. */
+export async function listWorkPreviews(category: CategoryKey, limit = 3): Promise<WorkPreview[]> {
+  const safeLimit = Math.max(1, Math.min(4, Math.floor(limit) || 3))
+  const key = `${category}:${safeLimit}`
+  const cached = workPreviewsCache.get(key)
+  if (cached && Date.now() - cached.at < WORKS_CACHE_TTL) return cached.rows
+  const pending = workPreviewsRequests.get(key)
+  if (pending) return pending
+
+  const revision = worksRevision
+  const request = (async () => {
+    const { supabase } = await getSupabase()
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('works')
+        .select('id,category,title,cover_url,created_at')
+        .eq('category', category)
+        .order('created_at', { ascending: false })
+        .limit(safeLimit)
+      if (!error) {
+        const rows = (data ?? []) as WorkPreview[]
+        if (revision === worksRevision) workPreviewsCache.set(key, { at: Date.now(), rows })
+        return rows
+      }
+      console.warn('Supabase project previews unavailable, showing local previews:', error.message)
+    }
+
+    const rows = [...read<Work[]>(LS_WORKS, seedWorks)]
+      .filter((work) => work.category === category)
+      .sort(byNewest)
+      .slice(0, safeLimit)
+      .map(({ id, category: workCategory, title, cover_url, created_at }) => ({
+        id, category: workCategory, title, cover_url, created_at,
+      }))
+    if (revision === worksRevision) workPreviewsCache.set(key, { at: Date.now(), rows })
+    return rows
+  })()
+
+  workPreviewsRequests.set(key, request)
+  try {
+    return await request
+  } finally {
+    if (workPreviewsRequests.get(key) === request) workPreviewsRequests.delete(key)
+  }
 }
 
 /** Keep open portfolio pages in sync with project edits from the admin or another browser. */
